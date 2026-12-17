@@ -1,6 +1,6 @@
 # Publishing to the Microsoft Store
 
-Teleprompter ships to the Store as two **MSIX** packages (x64 and ARM64), uploaded together
+The app is listed in the Store as **Easy Teleprompter**. It ships as two **MSIX** packages (x64 and ARM64), uploaded together
 as `.msixupload` files. They're built unsigned, and the Store signs them during
 certification, so you don't need a code-signing certificate.
 
@@ -17,21 +17,33 @@ The same code runs packaged and unpackaged. `-p:StoreBuild=true` switches the pr
 
 ## One-time setup in Partner Center
 
-1. **Reserve the app name** (Apps and games › New product › MSIX or PWA app).
-   "Teleprompter" by itself is probably taken. Try a variation such as *Teleprompter
-   Overlay* or *Cue Card Prompter*.
-2. Open **Product management › Product identity** and copy the values into
+Done. For reference:
+
+1. **Reserved name:** **Easy Teleprompter** (Apps and games › New product › MSIX or PWA app).
+2. **Product identity** (Product management › Product identity), copied into
    [`Teleprompter/Package.appxmanifest`](../Teleprompter/Package.appxmanifest):
 
    | Partner Center | Manifest |
    |---|---|
-   | Package/Identity/Name | `<Identity Name="…">` (currently `CedarLogicLLC.PLACEHOLDER`) |
-   | Package/Identity/Publisher | `<Identity Publisher="…">` (already set: `CN=25F198AE-…`) |
-   | Package/Properties/PublisherDisplayName | `<PublisherDisplayName>` (already set: `CedarLogic,LLC`) |
+   | Package/Identity/Name | `<Identity Name="CedarLogicLLC.EasyTeleprompter">` |
+   | Package/Identity/Publisher | `<Identity Publisher="CN=25F198AE-D197-4431-99E4-1A2D79724018">` |
+   | Package/Properties/PublisherDisplayName | `<PublisherDisplayName>CedarLogic,LLC</PublisherDisplayName>` |
 
-   Also set `DisplayName` (in `<Properties>` and in `<uap:VisualElements>`) to the
-   reserved name. These values are public (every installed package shows them), so commit
-   them.
+   Also from that page (not needed in the manifest):
+
+   | | |
+   |---|---|
+   | Package Family Name | `CedarLogicLLC.EasyTeleprompter_1ya59q5zecbjw` |
+   | Store ID | `9PFRZQN44Z1D` |
+   | Store link (once live) | https://apps.microsoft.com/detail/9PFRZQN44Z1D |
+   | winget (once live) | `winget install --id 9PFRZQN44Z1D --source msstore` |
+
+   `DisplayName` (in `<Properties>` and in `<uap:VisualElements>`) is `Easy Teleprompter`,
+   matching the reserved name. These values are public (every installed package shows
+   them), so they're committed.
+
+The exe, release zips and settings folder keep the shorter `Teleprompter` name; only the
+name people see changed.
 
 ## Build the packages
 
@@ -42,8 +54,6 @@ The same code runs packaged and unpackaged. `-p:StoreBuild=true` switches the pr
 
 Output: `artifacts\AppPackages\Teleprompter_<version>_x64.msixupload` and `…_arm64.msixupload`.
 
-- The script won't build while the identity is a placeholder (CI passes
-  `-AllowPlaceholderIdentity` so it can still check that packaging works).
 - Every submission needs a **higher** version than the last. The 4th part must be `0`.
 - CI also builds both packages on every push. Download the **store-msixupload** artifact
   from the workflow run.
@@ -89,7 +99,7 @@ Reports are kept in `artifacts\wack\`.
 > Present with confidence in Teams, Zoom and other meeting apps without anyone seeing your
 > notes.
 >
-> Teleprompter is a lightweight window that floats above your other apps. Put it right
+> Easy Teleprompter is a lightweight window that floats above your other apps. Put it right
 > under your webcam so your eyes stay on the lens. It's hidden from screen sharing,
 > screenshots and recordings, so your audience sees your slides and never your script.
 >
@@ -115,7 +125,7 @@ Reports are kept in `artifacts\wack\`.
 
 **Screenshots** (desktop minimum 1366 × 768): upload the 1920 × 1080 captures in
 [`docs/store/`](store/). They're real captures of the app window on a plain background.
-Regenerate them after UI changes with `.\tools\store-screenshots.ps1` (quit Teleprompter
+Regenerate them after UI changes with `.\tools\store-screenshots.ps1` (quit the app
 first; it uses a throwaway settings folder, so your script isn't touched). The script turns
 **Hidden from share** off, because with it on the window captures as solid black.
 
@@ -134,7 +144,7 @@ Partner Center asks for this on the **Submission options** page once the uploade
 declares the capability. Paste:
 
 ```text
-Teleprompter is a desktop (Win32 / WinUI 3) app that shows a scrolling script in an always-on-top window for presenters. It needs runFullTrust to:
+Easy Teleprompter is a desktop (Win32 / WinUI 3) app that shows a scrolling script in an always-on-top window for presenters. It needs runFullTrust to:
 - keep its window above other apps and exclude it from screen capture (SetWindowDisplayAffinity with WDA_EXCLUDEFROMCAPTURE), so the presenter's notes aren't shown in a meeting screen share;
 - set the window's opacity (layered window);
 - register system-wide hotkeys (RegisterHotKey: Ctrl+Alt+Space, Ctrl+Alt+Up/Down, Ctrl+Alt+PgUp/PgDn, Ctrl+Alt+Home, Ctrl+Alt+T) so the presenter can control scrolling while the meeting app has focus.
@@ -144,7 +154,7 @@ It makes no network connections, collects no data, does not run elevated, and on
 ## Notes for certification
 
 ```text
-Teleprompter is a teleprompter overlay for presenters. By default it excludes its own window from screen capture (SetWindowDisplayAffinity with WDA_EXCLUDEFROMCAPTURE), which is the app's purpose: the presenter's script stays hidden from meeting screen shares. Screenshots of the app will therefore come out black unless you turn off the "Hidden from share" toggle in the toolbar.
+Easy Teleprompter is a teleprompter overlay for presenters. By default it excludes its own window from screen capture (SetWindowDisplayAffinity with WDA_EXCLUDEFROMCAPTURE), which is the app's purpose: the presenter's script stays hidden from meeting screen shares. Screenshots of the app will therefore come out black unless you turn off the "Hidden from share" toggle in the toolbar.
 
 To test: launch the app, press F5 (or click "Present") to switch to Edit mode, paste any text, press F5 again, then press Space to start scrolling. Global hotkeys (Ctrl+Alt+Space, Ctrl+Alt+Up/Down, Ctrl+Alt+PgUp/PgDn, Ctrl+Alt+Home, Ctrl+Alt+T) control it while another app has focus.
 
@@ -155,7 +165,7 @@ No account, network access or test credentials are needed.
 
 Every desktop (Win32) app in the Store declares the `runFullTrust` restricted capability.
 It means "this is a normal desktop app" rather than a sandboxed UWP app, and it's what lets
-Teleprompter exclude its window from capture and register global hotkeys. Partner Center
+Easy Teleprompter exclude its window from capture and register global hotkeys. Partner Center
 asks you to justify any restricted capability, and submissions that use one get a manual
 review, which can add a day or two to certification. That's the normal situation for any
 packaged desktop app, and the justification above covers it.
@@ -167,10 +177,10 @@ x64) **passed** overall. One **optional** test reported issues, which don't bloc
 certification:
 
 - *Blocked executables*: .NET runtime and Windows App SDK files (`coreclr.dll`,
-  `System.Diagnostics.Process.dll`, `DirectML.dll`, `onnxruntime.dll` and others) reference
+  `System.Diagnostics.Process.dll`, `WinRT.Runtime.dll` and others) reference
   `CreateProcessW` / `ShellExecuteW` or contain strings like `cmd`, `reg` and `bash`.
   `Teleprompter.exe` references `ShellExecuteW` because the standard .NET app host can open
-  the ".NET is missing" download page. Teleprompter never starts a process or a shell.
+  the ".NET is missing" download page. The app never starts a process or a shell.
 
 ## Updates
 
@@ -181,7 +191,7 @@ certification:
 
 ## Checklist for the first submission
 
-- [ ] Reserve the name; set `Identity Name` and `DisplayName` in `Package.appxmanifest`
+- [x] Reserve the name (Easy Teleprompter); set `Identity Name` and `DisplayName` in `Package.appxmanifest`
 - [ ] `.\tools\build-store.ps1 -Wack` passes
 - [ ] Packages: both `.msixupload` files
 - [ ] Properties: Productivity, privacy policy URL, support URL

@@ -1,4 +1,4 @@
-# Installs (or updates) Teleprompter from GitHub Releases for the current user.
+# Installs (or updates) Easy Teleprompter from GitHub Releases for the current user.
 # No admin rights needed. Works in Windows PowerShell 5.1 and PowerShell 7.
 #
 #   irm https://raw.githubusercontent.com/cicorias/teleprompter/main/install.ps1 | iex
@@ -17,7 +17,9 @@ $ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest is far faster wit
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
 $repo = 'cicorias/teleprompter'
-$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Teleprompter.lnk'
+$programs = [Environment]::GetFolderPath('Programs')
+$shortcut = Join-Path $programs 'Easy Teleprompter.lnk'
+$oldShortcut = Join-Path $programs 'Teleprompter.lnk'   # name used by v1.0.0.3
 
 function Remove-Install {
     Get-Process Teleprompter -ErrorAction SilentlyContinue |
@@ -34,8 +36,8 @@ function Remove-Install {
 
 if ($Uninstall) {
     Remove-Install
-    if (Test-Path $shortcut) { Remove-Item $shortcut }
-    Write-Host "Teleprompter removed. Your script and settings are still in $env:LOCALAPPDATA\Teleprompter (delete that folder to remove them)."
+    foreach ($s in $shortcut, $oldShortcut) { if (Test-Path $s) { Remove-Item $s } }
+    Write-Host "Easy Teleprompter removed. Your script and settings are still in $env:LOCALAPPDATA\Teleprompter (delete that folder to remove them)."
     return
 }
 
@@ -64,6 +66,7 @@ try {
 }
 
 $exe = Join-Path $InstallDir 'Teleprompter.exe'
+if (Test-Path $oldShortcut) { Remove-Item $oldShortcut }
 if (-not $NoShortcut) {
     $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
     $lnk.TargetPath = $exe
@@ -73,6 +76,6 @@ if (-not $NoShortcut) {
 }
 
 $ver = (Get-Item $exe).VersionInfo.FileVersion
-Write-Host "Teleprompter $ver installed to $InstallDir" -ForegroundColor Green
-if (-not $NoShortcut) { Write-Host 'Start it from the Start menu ("Teleprompter") or run:' } else { Write-Host 'Run:' }
+Write-Host "Easy Teleprompter $ver installed to $InstallDir" -ForegroundColor Green
+if (-not $NoShortcut) { Write-Host 'Start it from the Start menu ("Easy Teleprompter") or run:' } else { Write-Host 'Run:' }
 Write-Host "  & '$exe'"

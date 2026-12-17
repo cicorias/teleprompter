@@ -103,7 +103,7 @@ public sealed partial class MainWindow : Window
     {
         bool hide = CaptureToggle.IsChecked == true;
         Native.SetWindowDisplayAffinity(_hwnd, hide ? Native.WDA_EXCLUDEFROMCAPTURE : Native.WDA_NONE);
-        TitleText.Text = hide ? "Teleprompter  ·  hidden from screen share" : "Teleprompter  ·  VISIBLE in screen share";
+        TitleText.Text = hide ? "Easy Teleprompter  ·  hidden from screen share" : "Easy Teleprompter  ·  VISIBLE in screen share";
         TitleText.Foreground = hide
             ? (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"]
             : new SolidColorBrush(Colors.OrangeRed);

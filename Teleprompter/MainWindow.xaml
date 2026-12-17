@@ -2,7 +2,7 @@
     x:Class="Teleprompter.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Teleprompter">
+    Title="Easy Teleprompter">
 
     <Grid x:Name="Root" Background="#FF121212" PreviewKeyDown="Root_PreviewKeyDown">
         <Grid.RowDefinitions>
@@ -13,7 +13,7 @@
 
         <!-- Drag area (system caption buttons render on the right) -->
         <Grid x:Name="TitleBarArea" Grid.Row="0" Background="Transparent">
-            <TextBlock x:Name="TitleText" Text="Teleprompter" Margin="12,0,0,0" VerticalAlignment="Center"
+            <TextBlock x:Name="TitleText" Text="Easy Teleprompter" Margin="12,0,0,0" VerticalAlignment="Center"
                        FontSize="12" Opacity="0.65" />
         </Grid>
 

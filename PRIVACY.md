@@ -1,6 +1,6 @@
 # Privacy policy
 
-Teleprompter does not collect, store remotely, or transmit any personal data or usage data.
+Easy Teleprompter does not collect, store remotely, or transmit any personal data or usage data.
 It makes no network connections.
 
 Your script and settings (scroll speed, text size, opacity, window position) are stored

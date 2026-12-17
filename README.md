@@ -1,11 +1,11 @@
-# Teleprompter
+# Easy Teleprompter
 
 A simple teleprompter for Windows that floats over your other apps while you present in
 Teams (or Zoom, Meet, and so on). Paste your script as Markdown, put the window under your
 webcam, and read while you look at the camera. **The window is hidden from screen sharing,
 screenshots and recordings**, so your audience only sees your slides.
 
-![Teleprompter presenting a script](docs/screenshot.png)
+![Easy Teleprompter presenting a script](docs/screenshot.png)
 
 Built with WinUI 3 (Windows App SDK) and .NET. Runs on Windows 10 (2004+) and Windows 11, x64 and ARM64.
 
@@ -52,7 +52,7 @@ Checksums are in `SHA256SUMS` on each [release](https://github.com/cicorias/tele
 The binaries are unsigned, so SmartScreen may warn you the first time you run a copy you
 downloaded with a browser.
 
-**Microsoft Store:** coming soon.
+**Microsoft Store:** coming soon, as *Easy Teleprompter*.
 
 **From source:** see [Build](#build).
 

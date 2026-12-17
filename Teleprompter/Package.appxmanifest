@@ -8,19 +8,19 @@
   <!--
     Package identity, from Partner Center > (this app) > Product management > Product identity.
     These values are public (every installed package shows them), not secrets.
-      Package/Identity/Name                   -> Identity Name   (TODO: set once the app name is reserved)
+      Package/Identity/Name                   -> Identity Name
       Package/Identity/Publisher              -> Publisher
       Package/Properties/PublisherDisplayName -> PublisherDisplayName
     DisplayName (here and in VisualElements) must match the reserved name.
     Version: bump with tools\build-store.ps1 -Version x.y.z; the 4th part must stay 0.
   -->
   <Identity
-    Name="CedarLogicLLC.PLACEHOLDER"
+    Name="CedarLogicLLC.EasyTeleprompter"
     Publisher="CN=25F198AE-D197-4431-99E4-1A2D79724018"
     Version="1.0.0.0" />
 
   <Properties>
-    <DisplayName>Teleprompter</DisplayName>
+    <DisplayName>Easy Teleprompter</DisplayName>
     <PublisherDisplayName>CedarLogic,LLC</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -38,7 +38,7 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="Teleprompter"
+        DisplayName="Easy Teleprompter"
         Description="A simple always-on-top teleprompter overlay for presenting in online meetings. Hidden from screen share."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
