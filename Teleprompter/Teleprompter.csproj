@@ -47,7 +47,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <!-- Only the Windows App SDK components the app uses. The Microsoft.WindowsAppSDK
+         metapackage also pulls in AI/ML (onnxruntime, DirectML: ~38 MB) and Widgets. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.0.12" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="[2.0.1]" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
   </ItemGroup>
 </Project>
