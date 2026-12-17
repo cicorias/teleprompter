@@ -17,7 +17,7 @@
   <Identity
     Name="CedarLogicLLC.EasyTeleprompter"
     Publisher="CN=25F198AE-D197-4431-99E4-1A2D79724018"
-    Version="1.0.0.0" />
+    Version="1.0.1.0" />
 
   <Properties>
     <DisplayName>Easy Teleprompter</DisplayName>

@@ -30,8 +30,12 @@ if ($identity.Name -match 'PLACEHOLDER' -or $identity.Publisher -match 'PLACEHOL
 
 if ($Version) {
     # The Store requires the 4th part to be 0.
+    # Edit the text rather than XmlDocument.Save, which reformats the file and adds a BOM.
+    $text = [IO.File]::ReadAllText($manifestPath)
+    $re = [regex]'(<Identity\b[^>]*?\sVersion=")[^"]*(")'
+    if (-not $re.IsMatch($text)) { throw "Identity Version not found in $manifestPath" }
+    [IO.File]::WriteAllText($manifestPath, $re.Replace($text, "`${1}$Version.0`${2}", 1))
     $identity.Version = "$Version.0"
-    $manifest.Save($manifestPath)
     Write-Host "Manifest version set to $Version.0 - commit Package.appxmanifest." -ForegroundColor Cyan
 }
 $pkgVersion = $identity.Version

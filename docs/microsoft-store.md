@@ -144,8 +144,8 @@ Partner Center asks for this on the **Submission options** page once the uploade
 declares the capability. Paste:
 
 ```text
-Easy Teleprompter is a desktop (Win32 / WinUI 3) app that shows a scrolling script in an always-on-top window for presenters. It needs runFullTrust to:
-- keep its window above other apps and exclude it from screen capture (SetWindowDisplayAffinity with WDA_EXCLUDEFROMCAPTURE), so the presenter's notes aren't shown in a meeting screen share;
+Easy Teleprompter is a desktop (Win32 / WinUI 3) app built with the Windows App SDK; packaged desktop apps require runFullTrust to run. It shows a scrolling script in an always-on-top window for presenters, and uses Win32 APIs to:
+- exclude its window from screen capture (SetWindowDisplayAffinity with WDA_EXCLUDEFROMCAPTURE), so the presenter's notes aren't shown in a meeting screen share;
 - set the window's opacity (layered window);
 - register system-wide hotkeys (RegisterHotKey: Ctrl+Alt+Space, Ctrl+Alt+Up/Down, Ctrl+Alt+PgUp/PgDn, Ctrl+Alt+Home, Ctrl+Alt+T) so the presenter can control scrolling while the meeting app has focus.
 It makes no network connections, collects no data, does not run elevated, and only reads and writes its own settings file in the user's local app data folder.
@@ -156,7 +156,7 @@ It makes no network connections, collects no data, does not run elevated, and on
 ```text
 Easy Teleprompter is a teleprompter overlay for presenters. By default it excludes its own window from screen capture (SetWindowDisplayAffinity with WDA_EXCLUDEFROMCAPTURE), which is the app's purpose: the presenter's script stays hidden from meeting screen shares. Screenshots of the app will therefore come out black unless you turn off the "Hidden from share" toggle in the toolbar.
 
-To test: launch the app, press F5 (or click "Present") to switch to Edit mode, paste any text, press F5 again, then press Space to start scrolling. Global hotkeys (Ctrl+Alt+Space, Ctrl+Alt+Up/Down, Ctrl+Alt+PgUp/PgDn, Ctrl+Alt+Home, Ctrl+Alt+T) control it while another app has focus.
+To test: launch the app, press F5 to switch between Edit and Present mode, paste any text in Edit mode, switch to Present, then press Space to start scrolling. Global hotkeys (Ctrl+Alt+Space, Ctrl+Alt+Up/Down, Ctrl+Alt+PgUp/PgDn, Ctrl+Alt+Home, Ctrl+Alt+T) control it while another app has focus.
 
 No account, network access or test credentials are needed.
 ```
