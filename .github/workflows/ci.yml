@@ -34,7 +34,9 @@ jobs:
       # x.y.z from Package.appxmanifest, plus the run number: 1.0.0.42 -> tag v1.0.0.42
       - id: v
         run: |
-          semver=$(grep -oP '<Identity[^>]*\sVersion="\K[0-9]+\.[0-9]+\.[0-9]+' Teleprompter/Package.appxmanifest)
+          # -z reads the whole file at once: <Identity ...> spans several lines.
+          semver=$(grep -zoP '<Identity\b[^>]*\sVersion="\K[0-9]+\.[0-9]+\.[0-9]+' Teleprompter/Package.appxmanifest | tr -d '\0')
+          test -n "$semver" || { echo "::error::No Identity Version in Package.appxmanifest"; exit 1; }
           version="$semver.$GITHUB_RUN_NUMBER"
           echo "semver=$semver" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
