@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+
+# Machine-local package feeds (e.g. a corporate NuGet proxy). The repo builds against
+# nuget.org by default; keep feed overrides out of the public repo.
+[Nn]u[Gg]et.[Cc]onfig

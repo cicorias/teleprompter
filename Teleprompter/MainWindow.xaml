@@ -1,0 +1,91 @@
+<Window
+    x:Class="Teleprompter.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Teleprompter">
+
+    <Grid x:Name="Root" Background="#FF121212" PreviewKeyDown="Root_PreviewKeyDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Drag area (system caption buttons render on the right) -->
+        <Grid x:Name="TitleBarArea" Grid.Row="0" Background="Transparent">
+            <TextBlock x:Name="TitleText" Text="Teleprompter" Margin="12,0,0,0" VerticalAlignment="Center"
+                       FontSize="12" Opacity="0.65" />
+        </Grid>
+
+        <!-- Toolbar -->
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Hidden" HorizontalScrollMode="Enabled"
+                      VerticalScrollBarVisibility="Disabled" VerticalScrollMode="Disabled">
+            <StackPanel Orientation="Horizontal" Spacing="6" Padding="8,2,8,6">
+                <Button x:Name="ModeButton" Click="ModeButton_Click" MinWidth="84"
+                        ToolTipService.ToolTip="Switch between editing and presenting (Esc / F5)">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon x:Name="ModeIcon" FontSize="14" Glyph="&#xE70F;" />
+                        <TextBlock x:Name="ModeText" Text="Edit" />
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="PlayButton" Click="PlayButton_Click"
+                        ToolTipService.ToolTip="Play / pause (Space, or Ctrl+Alt+Space from any app)">
+                    <FontIcon x:Name="PlayIcon" FontSize="14" Glyph="&#xE768;" />
+                </Button>
+
+                <Button Click="Top_Click" ToolTipService.ToolTip="Back to top (Home, or Ctrl+Alt+Home)">
+                    <FontIcon FontSize="14" Glyph="&#xE892;" />
+                </Button>
+
+                <TextBlock Text="Speed" VerticalAlignment="Center" Margin="8,0,0,0" Opacity="0.75" />
+                <Slider x:Name="SpeedSlider" Width="110" Minimum="5" Maximum="300" StepFrequency="5"
+                        VerticalAlignment="Center" ValueChanged="SpeedSlider_ValueChanged"
+                        ToolTipService.ToolTip="Scroll speed (Up/Down, or Ctrl+Alt+Up/Down)" />
+
+                <TextBlock Text="Size" VerticalAlignment="Center" Margin="8,0,0,0" Opacity="0.75" />
+                <Slider x:Name="FontSlider" Width="90" Minimum="16" Maximum="96" StepFrequency="2"
+                        VerticalAlignment="Center" ValueChanged="FontSlider_ValueChanged"
+                        ToolTipService.ToolTip="Text size (Ctrl + / Ctrl -)" />
+
+                <TextBlock Text="Opacity" VerticalAlignment="Center" Margin="8,0,0,0" Opacity="0.75" />
+                <Slider x:Name="OpacitySlider" Width="90" Minimum="30" Maximum="100" StepFrequency="1"
+                        VerticalAlignment="Center" ValueChanged="OpacitySlider_ValueChanged" />
+
+                <ToggleButton x:Name="CaptureToggle" Margin="8,0,0,0" Click="CaptureToggle_Click"
+                              ToolTipService.ToolTip="When on, this window is invisible in Teams screen share, recordings and screenshots">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon FontSize="14" Glyph="&#xED1A;" />
+                        <TextBlock Text="Hidden from share" />
+                    </StackPanel>
+                </ToggleButton>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Editor -->
+        <Grid x:Name="EditorPanel" Grid.Row="2" Padding="8,0,8,8" Visibility="Collapsed">
+            <TextBox x:Name="Editor" AcceptsReturn="True" TextWrapping="Wrap" IsSpellCheckEnabled="False"
+                     FontFamily="Cascadia Mono, Consolas" FontSize="14"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     PlaceholderText="Paste your Markdown script here, then press F5 (or click Present).&#x0a;&#x0a;Tip: wrap cues in ==double equals== to highlight them, e.g. ==[pause]== or ==[switch slide]==." />
+        </Grid>
+
+        <!-- Prompter -->
+        <Grid x:Name="PromptPanel" Grid.Row="2" SizeChanged="PromptPanel_SizeChanged">
+            <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"
+                          IsTabStop="True" ZoomMode="Disabled">
+                <StackPanel Padding="40,0,32,0">
+                    <Border x:Name="TopSpacer" Height="80" />
+                    <RichTextBlock x:Name="Script" TextWrapping="Wrap" IsTextSelectionEnabled="False" />
+                    <Border x:Name="BottomSpacer" Height="200" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Reading guide -->
+            <Grid x:Name="Guide" VerticalAlignment="Top" IsHitTestVisible="False">
+                <Polygon Points="0,0 12,8 0,16" Fill="#FF8AB4F8" Margin="12,0,0,0" VerticalAlignment="Center" />
+                <Rectangle Height="2" Fill="#408AB4F8" Margin="28,0,12,0" VerticalAlignment="Center" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
