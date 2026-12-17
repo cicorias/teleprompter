@@ -39,6 +39,12 @@ if ($pkgVersion -notmatch '^\d+\.\d+\.\d+\.0$') { throw "Manifest version $pkgVe
 $semver = $pkgVersion -replace '\.0$', ''
 
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+# Start clean: an incremental build can reuse a stale generated AppxManifest from an
+# earlier build (e.g. tools\test-msix.ps1) and ship the old identity.
+foreach ($d in 'bin', 'obj') {
+    $dir = Join-Path $root "Teleprompter\$d"
+    if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
+}
 
 foreach ($p in $Platforms) {
     $rid = if ($p -eq 'ARM64') { 'win-arm64' } else { 'win-x64' }
@@ -49,6 +55,30 @@ foreach ($p in $Platforms) {
 
 $uploads = @(Get-ChildItem $out -Filter *.msixupload)
 if ($uploads.Count -ne $Platforms.Count) { throw "Expected $($Platforms.Count) .msixupload files, found $($uploads.Count)" }
+
+# Check the manifest inside every package matches the source manifest before anyone uploads it.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$expectedName = $manifest.Package.Properties.DisplayName
+foreach ($u in $uploads) {
+    $outer = [IO.Compression.ZipFile]::OpenRead($u.FullName)
+    try {
+        $inner = $outer.Entries | Where-Object { $_.FullName -like '*.msix' } | Select-Object -First 1
+        $pkg = New-Object IO.Compression.ZipArchive($inner.Open())
+        try {
+            $reader = New-Object IO.StreamReader($pkg.GetEntry('AppxManifest.xml').Open())
+            [xml]$built = $reader.ReadToEnd()
+            $reader.Dispose()
+        } finally { $pkg.Dispose() }
+    } finally { $outer.Dispose() }
+    $b = $built.Package
+    $problems = @()
+    if ($b.Identity.Name -ne $identity.Name) { $problems += "Name $($b.Identity.Name)" }
+    if ($b.Identity.Publisher -ne $identity.Publisher) { $problems += "Publisher $($b.Identity.Publisher)" }
+    if ($b.Identity.Version -ne $pkgVersion) { $problems += "Version $($b.Identity.Version)" }
+    if ($b.Properties.DisplayName -ne $expectedName) { $problems += "DisplayName $($b.Properties.DisplayName)" }
+    if ($problems) { throw "$($u.Name) does not match Package.appxmanifest: $($problems -join ', ')" }
+}
+Write-Host "Package identity verified: $($identity.Name) $pkgVersion '$expectedName'" -ForegroundColor Green
 Write-Host "`nUpload these in Partner Center > Packages:" -ForegroundColor Green
 $uploads | ForEach-Object { Write-Host ("  {0}  ({1:N0} MB)" -f $_.FullName, ($_.Length / 1MB)) }
 
