@@ -24,6 +24,15 @@ Built with WinUI 3 (Windows App SDK) and .NET. Runs on Windows 10 (2004+) and Wi
 
 ## Install
 
+**Microsoft Store (recommended).** Get
+[Easy Teleprompter from the Microsoft Store](https://apps.microsoft.com/detail/9pfrzqn44z1d).
+It's signed, installs per user, and updates automatically. You can also install it with
+winget:
+
+```powershell
+winget install --id 9PFRZQN44Z1D --source msstore
+```
+
 **PowerShell one-liner.** Installs the latest release for your PC (x64 or ARM64) to
 `%LOCALAPPDATA%\Programs\Teleprompter`, checks its SHA-256, and adds a Start menu shortcut.
 No admin rights needed. Run it again to update.
@@ -51,8 +60,6 @@ mkdir Teleprompter; tar -xf Teleprompter-win-x64.zip -C Teleprompter
 Checksums are in `SHA256SUMS` on each [release](https://github.com/cicorias/teleprompter/releases).
 The binaries are unsigned, so SmartScreen may warn you the first time you run a copy you
 downloaded with a browser.
-
-**Microsoft Store:** coming soon, as *Easy Teleprompter*.
 
 **From source:** see [Build](#build).
 

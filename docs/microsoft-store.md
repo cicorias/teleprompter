@@ -35,8 +35,8 @@ Done. For reference:
    |---|---|
    | Package Family Name | `CedarLogicLLC.EasyTeleprompter_1ya59q5zecbjw` |
    | Store ID | `9PFRZQN44Z1D` |
-   | Store link (once live) | https://apps.microsoft.com/detail/9PFRZQN44Z1D |
-   | winget (once live) | `winget install --id 9PFRZQN44Z1D --source msstore` |
+   | Store link | https://apps.microsoft.com/detail/9PFRZQN44Z1D |
+   | winget | `winget install --id 9PFRZQN44Z1D --source msstore` |
 
    `DisplayName` (in `<Properties>` and in `<uap:VisualElements>`) is `Easy Teleprompter`,
    matching the reserved name. These values are public (every installed package shows
